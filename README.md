@@ -4,6 +4,14 @@ This B.Tech research project classifies ADHD versus healthy controls from restin
 
 The implementation is a small-scale, independent study inspired by Wang et al., *A graph transformer-based foundation model for brain functional connectivity network*, Pattern Recognition 169, 111988 (2026), DOI 10.1016/j.patcog.2025.111988. Pretraining is performed within each training split of this study. The reference paper used large-scale UK Biobank pretraining.
 
+## Additional dataset and acknowledgment
+
+We used the [WiDS Datathon 2025 competition on Kaggle](https://www.kaggle.com/competitions/widsdatathon2025), *Unraveling the Mysteries of the Female Brain* (Sex Patterns in ADHD), for a separate academic experiment. We thank Women in Data Science, the Healthy Brain Network and the Reproducible Brain Charts project for making this research possible.
+
+We used the supplied TRAIN_NEW functional connectomes, metadata and ADHD labels for 1,213 participants. We compared imaging alone, metadata alone and their combination on five participant-grouped folds. The WiDS target was ADHD versus Other/None, distinct from the ADHD-200 healthy-control comparison. These are [development results](results_wids_nested_v1/README.md), not a Kaggle leaderboard score.
+
+Obtain the [competition files](https://www.kaggle.com/competitions/widsdatathon2025/data) directly from Kaggle under the [competition rules](https://www.kaggle.com/competitions/widsdatathon2025/rules). This repository excludes participant records and individual predictions. See [local setup](data/README.md).
+
 ## Architecture and workflow
 
 1. Build a subject table, apply quality control, and extract region time series from preprocessed fMRI or existing AAL time-series files.
