@@ -1,0 +1,97 @@
+# ---------------------------------------------------------------------------
+# Main configuration. Every value marked [VERIFY] must be checked against your
+# downloaded files or the base paper. Nothing here is a claimed "best" setting.
+# ---------------------------------------------------------------------------
+seed: 42
+
+paths:
+  phenotypic_csv:               # list of phenotypic CSV files downloaded from NITRC / INDI
+    - data/raw/phenotypic/adhd200_preprocessed_phenotypics.tsv
+  raw_dir: data/raw/athena       # folder holding the preprocessed rs-fMRI volumes (Athena)
+  timeseries_dir: data/timeseries
+  subjects_csv: data/subjects_real.csv
+  exclusion_log: data/exclusion_log_real.csv
+  fc_npz: data/fc_dataset.npz
+  splits_json: results_real/splits.json
+  results_dir: results_real
+  checkpoints_dir: checkpoints_real
+
+# Column names in the phenotypic file.  [VERIFY against the file you downloaded]
+phenotypic_columns:
+  subject_id: "ScanDir ID"
+  site: "Site"
+  label: "DX"
+  age: "Age"
+  sex: "Gender"
+  quality: "QC_Athena"                  # e.g. "QC_Rest_1" if the file has a quality column [VERIFY]
+
+# DX code meaning as reported in the literature (0 control, 1-3 ADHD subtypes). [VERIFY in the data dictionary]
+label_mapping:
+  hc_codes: [0]
+  adhd_codes: [1, 2, 3]
+
+qc:
+  quality_ok_values: [1]         # value(s) in the quality column meaning "usable" [VERIFY]
+  exclude_if_quality_missing: false
+  require_age_sex: false
+  min_timepoints: 100            # [PLACEHOLDER - decide after looking at scan lengths per site]
+  max_zero_variance_regions: 0.05  # drop a scan if more than this fraction of regions is flat
+  drop_sites_single_class: true  # a site with only one class would let a model "learn the site"
+  min_per_class_per_site: 10     # [PLACEHOLDER]
+
+# Region time-series extraction
+timeseries:
+  scan_glob: "**/*{subject_id}*rest*.nii*"   # how to find a subject's file inside raw_dir [VERIFY file names]
+  atlas: aal                     # aal | schaefer200 | path/to/your_labels.nii.gz
+  tr: 2.5                        # seconds [VERIFY: differs between sites]
+  detrend: true
+  standardize: true
+  low_pass: 0.08                 # set both to null if the data are already band-pass filtered [VERIFY]
+  high_pass: 0.009
+
+fc:
+  fisher_z: false                # base-paper choice unknown [VERIFY]
+
+# Graph construction (edge sparsification is an ablation, see experiments)
+graph:
+  mode: topk_percent             # topk_percent | threshold | none
+  value: 30                      # keep strongest 30% of edges by |FC|  [PLACEHOLDER - tune / ablate]
+  use_abs: true                  # rank edges by |FC| but keep the sign of the value
+  self_loops: false
+  node_features: profile         # profile = each region's row of the FC matrix (N features)
+
+cv:
+  outer_folds: 5
+  inner_folds: 1                 # 1 = single validation split ("nested-lite"); >1 = true nested CV
+  inner_val_fraction: 0.2
+  stratify_by_site: true
+
+model:
+  d: 64
+  heads: 4
+  layers: 2
+  ff_mult: 2
+  dropout: 0.1
+
+train:
+  device: auto
+  batch_size: 16
+  pretrain_epochs: 50
+  pretrain_lr: 0.001
+  mask_ratio: 0.15               # fraction of nodes hidden during pre-training (denoising autoencoder) [OURS]
+  lambda_node: 1.0               # [PLACEHOLDER - tune]
+  lambda_adj: 1.0                # [PLACEHOLDER - tune]
+  finetune_epochs: 100
+  patience: 15
+  lr: 0.0005
+  weight_decay: 0.01
+  grid:                          # small search done on the inner validation split
+    lr: [0.001]
+    d: [32]
+
+baselines:
+  logreg_C: [0.01, 0.1, 1.0]
+  svm_C: [0.01, 0.1, 1.0]
+  mlp_alpha: [0.001, 0.01]
+
+

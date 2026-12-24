@@ -1,0 +1,93 @@
+seed: 42
+paths:
+  phenotypic_csv:
+  - data/raw/phenotypic/adhd200_phenotypic.csv
+  raw_dir: data/raw/athena
+  timeseries_dir: data/timeseries
+  subjects_csv: data/subjects.csv
+  exclusion_log: data/exclusion_log.csv
+  fc_npz: data/fc_dataset.npz
+  splits_json: results_clean/splits.json
+  results_dir: results_density
+  checkpoints_dir: checkpoints_density
+phenotypic_columns:
+  subject_id: ScanDir ID
+  site: Site
+  label: DX
+  age: Age
+  sex: Gender
+  quality: null
+label_mapping:
+  hc_codes:
+  - 0
+  adhd_codes:
+  - 1
+  - 2
+  - 3
+qc:
+  quality_ok_values:
+  - 1
+  exclude_if_quality_missing: false
+  require_age_sex: false
+  min_timepoints: 100
+  max_zero_variance_regions: 0.05
+  drop_sites_single_class: true
+  min_per_class_per_site: 10
+timeseries:
+  scan_glob: '**/*{subject_id}*rest*.nii*'
+  atlas: aal
+  tr: 2.5
+  detrend: true
+  standardize: true
+  low_pass: 0.08
+  high_pass: 0.009
+fc:
+  fisher_z: false
+graph:
+  mode: topk_percent
+  value: 30
+  use_abs: true
+  self_loops: false
+  node_features: profile
+cv:
+  outer_folds: 5
+  inner_folds: 1
+  inner_val_fraction: 0.2
+  stratify_by_site: true
+model:
+  d: 64
+  heads: 4
+  layers: 2
+  ff_mult: 2
+  dropout: 0.1
+train:
+  device: auto
+  batch_size: 16
+  pretrain_epochs: 50
+  pretrain_lr: 0.001
+  mask_ratio: 0.15
+  lambda_node: 1.0
+  lambda_adj: 1.0
+  finetune_epochs: 100
+  patience: 15
+  lr: 0.0005
+  weight_decay: 0.01
+  grid:
+    lr:
+    - 0.0005
+    - 0.001
+    d:
+    - 32
+    - 64
+baselines:
+  logreg_C:
+  - 0.01
+  - 0.1
+  - 1.0
+  svm_C:
+  - 0.01
+  - 0.1
+  - 1.0
+  mlp_alpha:
+  - 0.001
+  - 0.01
