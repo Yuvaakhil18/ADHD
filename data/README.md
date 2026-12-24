@@ -16,10 +16,39 @@ Never commit or share raw data. Follow the ADHD-200 / NITRC usage terms.
 
 ## Resume testing from a fresh clone
 
-The WiDS benchmark uses the updated TRAIN_NEW files. Obtain them directly from the [Kaggle data page](https://www.kaggle.com/competitions/widsdatathon2025/data) under the [competition rules](https://www.kaggle.com/competitions/widsdatathon2025/rules). Keep the dataset and participant predictions local. The [input manifest](../results_wids_cv_v1/protocol.json) lists the four filenames and their SHA-256 hashes.
+### Set up a Windows laptop
 
-Place the four files in `widsdatathon2025/TRAIN_NEW/` relative to the project root. Follow the [nested run instructions](../results_wids_nested_v1/README.md) to rebuild the cache and train. If you already have the completed local run, check its predictions using the following command from the project root. It refreshes the aggregate plots without retraining.
+Install Git and Python 3.13. Open PowerShell in the folder where you want the project. The commands below use the virtual environment directly, so activation is optional.
 
+    git clone https://github.com/Yuvaakhil18/ADHD.git
+    cd ADHD
+    py -3.13 -m venv .venv_repro
+    .\.venv_repro\Scripts\python.exe -m pip install -r requirements-wids.txt
+
+### Get the WiDS inputs
+
+Sign in with your own Kaggle account, review and accept the [competition rules](https://www.kaggle.com/competitions/widsdatathon2025/rules), then download the [WiDS Datathon 2025 data](https://www.kaggle.com/competitions/widsdatathon2025/data). Extract the updated TRAIN_NEW folder so these paths exist under the cloned repository.
+
+    widsdatathon2025/TRAIN_NEW/TRAINING_SOLUTIONS.xlsx
+    widsdatathon2025/TRAIN_NEW/TRAIN_CATEGORICAL_METADATA_new.xlsx
+    widsdatathon2025/TRAIN_NEW/TRAIN_FUNCTIONAL_CONNECTOME_MATRICES_new_36P_Pearson.csv
+    widsdatathon2025/TRAIN_NEW/TRAIN_QUANTITATIVE_METADATA_new.xlsx
+
+The [input manifest](../results_wids_cv_v1/protocol.json) includes SHA-256 hashes for these files. Keep participant records and predictions local. The WiDS run does not require ADHD-200, TRAIN_OLD or TEST.
+
+### Rebuild and verify the WiDS experiment
+
+Run these commands in order from the repository root. Prepare builds the local cache and participant folds. The next three commands train the models. Wait for all three to finish before generating the report.
+
+    .\.venv_repro\Scripts\python.exe -m training.wids_cv prepare
+    .\.venv_repro\Scripts\python.exe -m training.wids_nested graph
+    .\.venv_repro\Scripts\python.exe -m training.wids_nested cat
+    .\.venv_repro\Scripts\python.exe -m training.wids_nested xgb
+    .\.venv_repro\Scripts\python.exe -m training.wids_nested report
     .\.venv_repro\Scripts\python.exe -m evaluation.wids_nested_audit
+
+Compare the [aggregate results](../results_wids_nested_v1/summary.csv) with the [experiment report](../results_wids_nested_v1/README.md). Reporting and auditing refresh the tracked tables and plots. Use a fresh clone for reproduction. On a laptop with a completed run, the last command alone checks predictions and refreshes plots without retraining.
+
+### Earlier experiments
 
 For the separate ADHD-200 experiment, see [the original reproduction instructions](../REPRODUCE.md) for the Athena AAL time series and phenotypic TSV locations. The [structural MRI instructions](../STRUCTURAL.md) cover optional structural measurements. The repository excludes participant files, private split assignments and checkpoints.
