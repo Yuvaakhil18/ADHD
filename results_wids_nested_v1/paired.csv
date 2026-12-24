@@ -1,0 +1,9 @@
+model,reference,gained,lost,delta
+fusion_cat_background,meta_cat_background,5,9,-0.0032976092333057982
+fusion_xgb_background,meta_xgb_background,1,7,-0.004946413849958753
+fusion_lr_background,meta_lr_background,4,11,-0.005770816158285341
+fusion_vote_background,meta_vote_background,5,18,-0.010717230008243983
+fusion_cat_questionnaire,meta_cat_questionnaire,10,10,0.0
+fusion_xgb_questionnaire,meta_xgb_questionnaire,9,18,-0.007419620774938185
+fusion_lr_questionnaire,meta_lr_questionnaire,21,18,0.002473206924979432
+fusion_vote_questionnaire,meta_vote_questionnaire,11,15,-0.0032976092333059093

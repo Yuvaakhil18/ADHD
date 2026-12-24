@@ -1,0 +1,219 @@
+{
+  "training": {
+    "batch_size": 16,
+    "pretrain_epochs": 1,
+    "pretrain_lr": 0.001,
+    "weight_decay": 0.01,
+    "mask_ratio": 0.15,
+    "lambda_node": 1.0,
+    "lambda_adj": 1.0,
+    "lr": 0.001,
+    "finetune_epochs": 24,
+    "patience": 5
+  },
+  "trees": {
+    "depth": 4,
+    "learning_rate": 0.04,
+    "max_trees": 500,
+    "patience": 40,
+    "inner_folds": 4
+  },
+  "graph": {
+    "mode": "topk_percent",
+    "value": 20,
+    "use_abs": true,
+    "self_loops": false
+  },
+  "model": {
+    "d": 16,
+    "heads": 2,
+    "layers": 2,
+    "ff_mult": 2,
+    "dropout": 0.15
+  },
+  "seed": 42,
+  "threshold": 0.5,
+  "calibration_C": 0.25,
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.12.0",
+    "catboost": "1.2.10",
+    "xgboost": "3.5.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "history": [
+    {
+      "fold": 0,
+      "core": 665,
+      "stop": 111,
+      "cal": 194,
+      "outer": 243,
+      "best_epoch": 5,
+      "epochs": 10,
+      "best_loss": 0.6387604550198391,
+      "cat_background": [
+        77,
+        82,
+        38,
+        86
+      ],
+      "xgb_background": [
+        1,
+        48,
+        2,
+        8
+      ],
+      "cat_questionnaire": [
+        112,
+        60,
+        43,
+        140
+      ],
+      "xgb_questionnaire": [
+        52,
+        54,
+        41,
+        77
+      ]
+    },
+    {
+      "fold": 1,
+      "core": 665,
+      "stop": 111,
+      "cal": 194,
+      "outer": 243,
+      "best_epoch": 8,
+      "epochs": 13,
+      "best_loss": 0.7012803618972366,
+      "cat_background": [
+        64,
+        45,
+        33,
+        62
+      ],
+      "xgb_background": [
+        81,
+        19,
+        1,
+        12
+      ],
+      "cat_questionnaire": [
+        87,
+        97,
+        39,
+        121
+      ],
+      "xgb_questionnaire": [
+        59,
+        42,
+        39,
+        86
+      ]
+    },
+    {
+      "fold": 2,
+      "core": 665,
+      "stop": 111,
+      "cal": 194,
+      "outer": 243,
+      "best_epoch": 1,
+      "epochs": 6,
+      "best_loss": 0.6774904405748522,
+      "cat_background": [
+        58,
+        42,
+        41,
+        70
+      ],
+      "xgb_background": [
+        4,
+        2,
+        10,
+        64
+      ],
+      "cat_questionnaire": [
+        70,
+        57,
+        124,
+        76
+      ],
+      "xgb_questionnaire": [
+        49,
+        41,
+        70,
+        40
+      ]
+    },
+    {
+      "fold": 3,
+      "core": 665,
+      "stop": 111,
+      "cal": 195,
+      "outer": 242,
+      "best_epoch": 1,
+      "epochs": 6,
+      "best_loss": 0.6930027008056641,
+      "cat_background": [
+        76,
+        20,
+        86,
+        98
+      ],
+      "xgb_background": [
+        7,
+        20,
+        2,
+        24
+      ],
+      "cat_questionnaire": [
+        70,
+        66,
+        78,
+        76
+      ],
+      "xgb_questionnaire": [
+        53,
+        57,
+        57,
+        68
+      ]
+    },
+    {
+      "fold": 4,
+      "core": 665,
+      "stop": 111,
+      "cal": 195,
+      "outer": 242,
+      "best_epoch": 3,
+      "epochs": 8,
+      "best_loss": 0.6957574105477548,
+      "cat_background": [
+        105,
+        19,
+        36,
+        62
+      ],
+      "xgb_background": [
+        57,
+        1,
+        1,
+        13
+      ],
+      "cat_questionnaire": [
+        64,
+        42,
+        75,
+        170
+      ],
+      "xgb_questionnaire": [
+        39,
+        46,
+        41,
+        152
+      ]
+    }
+  ]
+}
