@@ -42,6 +42,8 @@ secrets.json
 /secrets/
 
 # Source data and participant-level derivatives
+/widsdatathon2025/
+/widsdatathon2025.zip
 /data/*
 !/data/README.md
 *.nii

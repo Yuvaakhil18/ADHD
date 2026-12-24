@@ -1,0 +1,74 @@
+{
+  "seed": 42,
+  "files": {
+    "TRAINING_SOLUTIONS.xlsx": "cd2d6ec4f0e009d51bd9e286e5a8cab375f7e6ed045a4e85562c8f24332d1b04",
+    "TRAIN_CATEGORICAL_METADATA_new.xlsx": "8b09adfc9b23c93778a5de297611c3a55e64e699f7d6b32d477b0ad970430a12",
+    "TRAIN_FUNCTIONAL_CONNECTOME_MATRICES_new_36P_Pearson.csv": "6e2bf369bc5d6c47ede30cb87bb2194ee7bd96303cb1b1778785e295f9487133",
+    "TRAIN_QUANTITATIVE_METADATA_new.xlsx": "aca886e973873db37fdb6ad1bb05df2bf7e5d7a8bbeab67645fd4c2cd52b5620"
+  },
+  "background": [
+    "EHQ_EHQ_Total",
+    "ColorVision_CV_Score",
+    "APQ_P_APQ_P_CP",
+    "APQ_P_APQ_P_ID",
+    "APQ_P_APQ_P_INV",
+    "APQ_P_APQ_P_OPD",
+    "APQ_P_APQ_P_PM",
+    "APQ_P_APQ_P_PP",
+    "MRI_Track_Age_at_Scan",
+    "Barratt_Barratt_P1_Edu",
+    "Barratt_Barratt_P1_Occ",
+    "Barratt_Barratt_P2_Edu",
+    "Barratt_Barratt_P2_Occ"
+  ],
+  "questionnaire": [
+    "EHQ_EHQ_Total",
+    "ColorVision_CV_Score",
+    "APQ_P_APQ_P_CP",
+    "APQ_P_APQ_P_ID",
+    "APQ_P_APQ_P_INV",
+    "APQ_P_APQ_P_OPD",
+    "APQ_P_APQ_P_PM",
+    "APQ_P_APQ_P_PP",
+    "MRI_Track_Age_at_Scan",
+    "Barratt_Barratt_P1_Edu",
+    "Barratt_Barratt_P1_Occ",
+    "Barratt_Barratt_P2_Edu",
+    "Barratt_Barratt_P2_Occ",
+    "SDQ_SDQ_Conduct_Problems",
+    "SDQ_SDQ_Difficulties_Total",
+    "SDQ_SDQ_Emotional_Problems",
+    "SDQ_SDQ_Externalizing",
+    "SDQ_SDQ_Generating_Impact",
+    "SDQ_SDQ_Hyperactivity",
+    "SDQ_SDQ_Internalizing",
+    "SDQ_SDQ_Peer_Problems",
+    "SDQ_SDQ_Prosocial"
+  ],
+  "graph": {
+    "mode": "topk_percent",
+    "value": 20,
+    "use_abs": true,
+    "self_loops": false
+  },
+  "model": {
+    "d": 16,
+    "heads": 2,
+    "layers": 2,
+    "ff_mult": 2,
+    "dropout": 0.15
+  },
+  "training": {
+    "batch_size": 16,
+    "pretrain_epochs": 1,
+    "pretrain_lr": 0.001,
+    "weight_decay": 0.01,
+    "mask_ratio": 0.15,
+    "lambda_node": 1.0,
+    "lambda_adj": 1.0,
+    "lr": 0.001,
+    "finetune_epochs": 4
+  },
+  "cutoff": 0.5,
+  "split": "5 stratified participant folds, 20% of outer train reserved for calibration and late fusion"
+}

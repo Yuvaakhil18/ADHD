@@ -1,0 +1,13 @@
+model,gains,losses,net,paired_p
+gat_background,1,3,-2,0.625
+gat_questionnaire,9,9,0,1.0
+gcn_background,3,4,-1,1.0
+gcn_questionnaire,13,11,2,0.8388197422027588
+gt_full_background,11,18,-7,0.26493089646101
+gt_full_questionnaire,26,28,-2,0.8919231511047488
+logreg_background,15,20,-5,0.4995598332025112
+logreg_questionnaire,23,32,-9,0.2806097176983541
+mlp_background,7,14,-7,0.18924713134765625
+mlp_questionnaire,17,17,0,1.0
+svm_background,14,21,-7,0.31050465907901537
+svm_questionnaire,20,28,-8,0.31232680747326935
